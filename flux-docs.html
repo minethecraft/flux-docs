@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Flux Language — Docs</title><style>:root{--bg:#0d0f14;--bg2:#12151e;--bg3:#1a1e2e;--border:#2a2f4a;--accent:#7c6af7;--a2:#a78bfa;--text:#e2e8f0;--muted:#8892b0;--green:#4ade80}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.7;display:flex;min-height:100vh}nav{width:252px;min-width:252px;background:var(--bg2);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}.nl{padding:20px 20px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);margin-bottom:8px}.nl span{font-size:28px}.nl h1{font-size:18px;font-weight:700;color:var(--a2)}.nl small{font-size:11px;color:var(--muted);font-family:monospace;display:block}nav ul{list-style:none;padding:0 10px 24px}nav li.s{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);padding:14px 10px 4px}nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:13.5px;transition:all .15s}nav a:hover,nav a.active{background:var(--bg3);color:var(--text)}nav a.active{color:var(--a2)}main{flex:1;max-width:920px;padding:48px 52px}section{margin-bottom:64px;scroll-margin-top:24px}h2{font-size:26px;font-weight:700;margin-bottom:8px;padding-bottom:12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}.tag{font-size:11px;background:var(--bg3);color:var(--accent);border:1px solid var(--border);padding:2px 8px;border-radius:20px;font-weight:600;letter-spacing:.5px}h3{font-size:17px;font-weight:600;color:var(--a2);margin:28px 0 10px}p{color:var(--muted);margin-bottom:14px}strong{color:var(--text)}a{color:var(--a2);text-decoration:none}a:hover{text-decoration:underline}pre{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px 20px;overflow-x:auto;margin:12px 0 20px;position:relative;font-size:13.5px;line-height:1.65}.ll{position:absolute;top:8px;right:12px;font-size:10px;color:var(--muted);font-family:monospace;text-transform:uppercase;letter-spacing:1px}code{font-family:'Cascadia Code','Fira Code',Consolas,monospace}p code,li code{background:var(--bg3);color:var(--a2);padding:1px 6px;border-radius:4px;font-size:13px}.k{color:#c792ea}.t{color:#82aaff}.s{color:#c3e88d}.n{color:#f78c6c}.c{color:#546e7a;font-style:italic}.fn{color:#82aaff}.p{color:#89ddff}.re{color:#ff5370}.b{color:var(--a2)}table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:13.5px}th{background:var(--bg3);color:var(--text);padding:9px 14px;text-align:left;font-weight:600;border-bottom:1px solid var(--border)}td{padding:8px 14px;border-bottom:1px solid var(--border);color:var(--muted)}td:first-child{color:var(--text);font-family:monospace;font-size:13px}tr:hover td{background:var(--bg2)}.hero{background:linear-gradient(135deg,rgba(124,106,247,.12),rgba(167,139,250,.06));border:1px solid rgba(124,106,247,.2);border-radius:14px;padding:32px 36px;margin-bottom:48px}.hero h1{font-size:34px;font-weight:800;margin-bottom:10px}.hero h1 span{color:var(--a2)}.hero p{font-size:16px;color:var(--muted);margin:0}.targets{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.target{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 18px}.card h4{font-size:14px;font-weight:600;color:var(--text);margin-bottom:5px}.card p{font-size:13px;margin:0}::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}</style></head><body>
+<nav><div class="nl"><span>⚡</span><div><h1>Flux</h1><small>v0.2.0</small></div></div><ul>
+<li class="s">Getting Started</li><li><a href="#intro">Introduction</a></li><li><a href="#install">Installation</a></li><li><a href="#quickstart">Quick Start</a></li>
+<li class="s">Language</li><li><a href="#variables">Variables</a></li><li><a href="#functions">Functions</a></li><li><a href="#control">Control Flow</a></li><li><a href="#match">Pattern Matching</a></li><li><a href="#structs">Structs</a></li><li><a href="#enums">Enums</a></li><li><a href="#closures">Closures &amp; Pipes</a></li><li><a href="#types">Types</a></li><li><a href="#async">Async / Await</a></li><li><a href="#errors">Error Handling</a></li><li><a href="#destructuring">Destructuring</a></li><li><a href="#regex">Regex</a></li><li><a href="#modules">Modules</a></li>
+<li class="s">Standard Library</li><li><a href="#arrays">Arrays</a></li><li><a href="#strings">Strings</a></li><li><a href="#mathref">Math</a></li><li><a href="#objects">Objects</a></li><li><a href="#functional">Functional</a></li><li><a href="#io">I/O &amp; Files</a></li><li><a href="#http">HTTP</a></li>
+<li class="s">Build Targets</li><li><a href="#tnode">Node.js</a></li><li><a href="#tweb">Web / Browser</a></li><li><a href="#tmc">Minecraft</a></li>
+</ul></nav>
+<main>
+<div class="hero"><h1>⚡ <span>Flux</span> Language</h1><p>A clean, expressive language that compiles to JavaScript. Pipe operators, pattern matching, structs, enums, and a 200+ function standard library.</p><div class="targets"><div class="target">🖥 Node.js</div><div class="target">🌐 Browser / HTML</div><div class="target">⚔ Minecraft Plugin</div></div></div>
+
+<section id="intro"><h2>Introduction</h2><p>Flux transpiles to JavaScript with no external compiler — just Node.js. It has Rust-inspired syntax without the complexity.</p><div class="g2"><div class="card"><h4>🔀 Pipe Operator</h4><p>Chain <code>|&gt;</code> transforms without nesting or temp variables.</p></div><div class="card"><h4>🎯 Pattern Matching</h4><p><code>match</code> with guards, ranges, enum variants, multi-patterns.</p></div><div class="card"><h4>🏗 Structs &amp; Enums</h4><p>Classes with clean syntax. Tagged enum variants for sum types.</p></div><div class="card"><h4>📦 Rich Stdlib</h4><p>200+ builtins: arrays, strings, math, objects, HTTP, functional, async.</p></div></div></section>
+
+<section id="install"><h2>Installation</h2><p>Run <strong>FluxSetup.exe</strong>. Requires <a href="https://nodejs.org" target="_blank">Node.js 18+</a>. After install, <code>flux</code> is on your PATH.</p><pre><code>flux --version</code></pre><p>Launch the IDE from the desktop shortcut or run <code>FluxStudio.exe</code>. Right-click any <code>.flux</code> file for context menu options:</p><table><tr><th>Menu Item</th><th>Action</th></tr><tr><td>Open in Flux Studio</td><td>Opens in the IDE (also the default double-click action)</td></tr><tr><td>Run with Flux</td><td>Runs in a terminal window, waits to close</td></tr><tr><td>Build as Website</td><td>Compiles to a standalone .html file</td></tr></table></section>
+
+<section id="quickstart"><h2>Quick Start</h2><pre><code><span class="c">// hello.flux</span>
+<span class="k">fn</span> <span class="fn">greet</span>(name: str) {
+    print(<span class="s">`Hello, ${name}!`</span>)
+}
+
+[<span class="s">"Alice"</span>, <span class="s">"Bob"</span>, <span class="s">"Carol"</span>] <span class="p">|&gt;</span> each(greet)
+<span class="ll">flux</span></code></pre><pre><code>flux hello.flux                                     <span class="c"># run</span>
+flux build app.flux -o app.js                       <span class="c"># compile to JS</span>
+flux build app.flux -t web -o app.html              <span class="c"># compile to website</span>
+flux build p.flux -t minecraft --name MyPlugin      <span class="c"># Minecraft plugin</span></code></pre></section>
+
+<section id="variables"><h2>Variables</h2><pre><code><span class="k">let</span> x = <span class="n">42</span>               <span class="c">// immutable</span>
+<span class="k">mut</span> counter = <span class="n">0</span>          <span class="c">// mutable</span>
+<span class="k">const</span> MAX = <span class="n">100</span>          <span class="c">// explicit constant</span>
+<span class="k">let</span> name: str = <span class="s">"Flux"</span>   <span class="c">// with type annotation</span>
+
+<span class="c">// Compound assignments</span>
+x += <span class="n">1</span>  x -= <span class="n">1</span>  x *= <span class="n">2</span>  x /= <span class="n">2</span>  x **= <span class="n">2</span>  x %= <span class="n">3</span>
+x ??= <span class="s">"default"</span>   x ||= <span class="k">true</span>   x &amp;&amp;= <span class="k">false</span>
+
+<span class="c">// Number literals</span>
+<span class="k">let</span> hex = <span class="n">0xFF</span>       <span class="k">let</span> bin = <span class="n">0b1010</span>
+<span class="k">let</span> oct = <span class="n">0o777</span>      <span class="k">let</span> big = <span class="n">1_000_000</span>
+<span class="k">let</span> sci = <span class="n">1.5e10</span>
+
+<span class="c">// Null coalescing</span>
+<span class="k">let</span> v = maybeNull ?? <span class="s">"fallback"</span>
+<span class="ll">flux</span></code></pre></section>
+
+<section id="functions"><h2>Functions</h2><pre><code><span class="c">// Named — implicit return of last expression</span>
+<span class="k">fn</span> <span class="fn">add</span>(a: int, b: int) -> int { a + b }
+
+<span class="c">// Default parameters</span>
+<span class="k">fn</span> <span class="fn">greet</span>(name: str, greeting: str = <span class="s">"Hello"</span>) {
+    print(<span class="s">`${greeting}, ${name}!`</span>)
+}
+
+<span class="c">// Rest parameters</span>
+<span class="k">fn</span> <span class="fn">total</span>(...nums) { nums <span class="p">|&gt;</span> sum }
+
+<span class="c">// Async</span>
+<span class="k">async fn</span> <span class="fn">fetchUser</span>(id) {
+    <span class="k">let</span> res = <span class="k">await</span> http.get(<span class="s">`/users/${id}`</span>)
+    res.json()
+}
+
+<span class="c">// Generator function</span>
+<span class="k">fn</span>* <span class="fn">counter</span>(start) {
+    <span class="k">mut</span> n = start
+    <span class="k">loop</span> { <span class="k">yield</span> n  n += <span class="n">1</span> }
+}
+
+<span class="c">// Arrow functions</span>
+<span class="k">let</span> double = x => x * <span class="n">2</span>
+<span class="k">let</span> add    = (a, b) => a + b
+<span class="k">let</span> fetch  = <span class="k">async</span> url => <span class="k">await</span> http.get(url)
+<span class="ll">flux</span></code></pre></section>
+
+<section id="control"><h2>Control Flow</h2><pre><code><span class="c">// if / elif / else</span>
+<span class="k">if</span> x > <span class="n">0</span> { print(<span class="s">"pos"</span>) } <span class="k">elif</span> x < <span class="n">0</span> { print(<span class="s">"neg"</span>) } <span class="k">else</span> { print(<span class="s">"zero"</span>) }
+
+<span class="c">// if as expression + ternary</span>
+<span class="k">let</span> label = <span class="k">if</span> x > <span class="n">0</span> { <span class="s">"pos"</span> } <span class="k">else</span> { <span class="s">"non-pos"</span> }
+<span class="k">let</span> sign  = x > <span class="n">0</span> ? <span class="s">"+"</span> : <span class="s">"-"</span>
+
+<span class="c">// unless (inverse if)</span>
+<span class="k">unless</span> user.isAdmin { <span class="k">throw</span> <span class="s">"Permission denied"</span> }
+
+<span class="c">// Loops</span>
+<span class="k">for</span> i <span class="k">in</span> <span class="n">0</span>..<span class="n">10</span> { print(i) }             <span class="c">// range</span>
+<span class="k">for</span> i <span class="k">in</span> <span class="n">0</span>..<span class="n">100</span>:<span class="n">5</span> { print(i) }          <span class="c">// step</span>
+<span class="k">for</span> item <span class="k">in</span> myArray { print(item) }      <span class="c">// array</span>
+<span class="k">for</span> ch <span class="k">of</span> <span class="s">"hello"</span> { print(ch) }         <span class="c">// any iterable (string, Set, Map)</span>
+<span class="k">while</span> x > <span class="n">0</span> { x -= <span class="n">1</span> }
+<span class="k">do</span> { x += <span class="n">1</span> } <span class="k">while</span> x < <span class="n">10</span>
+<span class="k">loop</span> { <span class="k">if</span> done { <span class="k">break</span> } }
+<span class="ll">flux</span></code></pre></section>
+
+<section id="match"><h2>Pattern Matching <span class="tag">match</span></h2><pre><code><span class="c">// Literal + range patterns</span>
+<span class="k">let</span> grade = <span class="k">match</span> score {
+    <span class="n">90</span>..<span class="n">101</span> => <span class="s">"A"</span>
+    <span class="n">80</span>..<span class="n">90</span>  => <span class="s">"B"</span>
+    <span class="n">70</span>..<span class="n">80</span>  => <span class="s">"C"</span>
+    _       => <span class="s">"F"</span>
+}
+
+<span class="c">// Guards: when condition</span>
+<span class="k">match</span> n {
+    x <span class="k">when</span> x < <span class="n">0</span>        => <span class="s">"negative"</span>
+    <span class="n">0</span>                   => <span class="s">"zero"</span>
+    x <span class="k">when</span> x % <span class="n">2</span> == <span class="n">0</span> => <span class="s">"even"</span>
+    _                   => <span class="s">"odd"</span>
+}
+
+<span class="c">// Multi-pattern OR</span>
+<span class="k">match</span> day {
+    <span class="s">"Sat"</span> | <span class="s">"Sun"</span> => print(<span class="s">"Weekend!"</span>)
+    _              => print(<span class="s">"Weekday"</span>)
+}
+
+<span class="c">// Enum variant destructuring</span>
+<span class="k">match</span> shape {
+    Shape.Circle(r)     => math.PI * r ** <span class="n">2</span>
+    Shape.Rect(w, h)    => w * h
+    Shape.Triangle(b,h) => <span class="n">0.5</span> * b * h
+}
+
+<span class="c">// Array pattern</span>
+<span class="k">match</span> list {
+    []     => <span class="s">"empty"</span>
+    [x]    => <span class="s">`one: ${x}`</span>
+    [x, y] => <span class="s">"two elements"</span>
+    _      => <span class="s">"many"</span>
+}
+<span class="ll">flux</span></code></pre></section>
+
+<section id="structs"><h2>Structs</h2><pre><code><span class="k">struct</span> <span class="t">User</span> {
+    name: str
+    age: int
+    email: str = <span class="s">""</span>           <span class="c">// default value</span>
+
+    <span class="k">fn</span> <span class="fn">greet</span>(self) {
+        print(<span class="s">`Hi, I'm ${self.name}!`</span>)
+    }
+
+    <span class="k">fn</span> <span class="fn">isAdult</span>(self) -> bool { self.age >= <span class="n">18</span> }
+
+    <span class="c">// Return new struct (builder pattern)</span>
+    <span class="k">fn</span> <span class="fn">withEmail</span>(self, e: str) { new <span class="t">User</span>(self.name, self.age, e) }
+
+    static <span class="k">fn</span> <span class="fn">anonymous</span>() { new <span class="t">User</span>(<span class="s">"Anonymous"</span>, <span class="n">0</span>) }
+}
+
+<span class="k">let</span> u = new <span class="t">User</span>(<span class="s">"Alice"</span>, <span class="n">30</span>)
+u.greet()
+<span class="k">let</span> anon = <span class="t">User</span>.anonymous()
+<span class="ll">flux</span></code></pre></section>
+
+<section id="enums"><h2>Enums</h2><pre><code><span class="c">// Simple enum</span>
+<span class="k">enum</span> <span class="t">Direction</span> { North South East West }
+
+<span class="c">// Enum with assigned values</span>
+<span class="k">enum</span> <span class="t">Status</span> { Ok = <span class="n">200</span>  NotFound = <span class="n">404</span>  Error = <span class="n">500</span> }
+
+<span class="c">// Tagged variants (sum types)</span>
+<span class="k">enum</span> <span class="t">Result</span> {
+    Ok(value)
+    Err(message)
+}
+
+<span class="k">fn</span> <span class="fn">safeDivide</span>(a, b) {
+    <span class="k">if</span> b == <span class="n">0</span> { <span class="k">return</span> <span class="t">Result</span>.Err(<span class="s">"Division by zero"</span>) }
+    <span class="t">Result</span>.Ok(a / b)
+}
+
+<span class="k">match</span> safeDivide(<span class="n">10</span>, <span class="n">2</span>) {
+    <span class="t">Result</span>.Ok(value)    => print(<span class="s">"Got:"</span>, value)
+    <span class="t">Result</span>.Err(message) => print(<span class="s">"Error:"</span>, message)
+}
+<span class="ll">flux</span></code></pre></section>
+
+<section id="closures"><h2>Closures &amp; Pipes</h2><p>The pipe operator <code>|&gt;</code> passes the left side as the first argument of the right side.</p><pre><code><span class="c">// Chained — reads naturally top to bottom</span>
+<span class="k">let</span> result = range(<span class="n">1</span>, <span class="n">11</span>)
+    <span class="p">|&gt;</span> filter(x => x % <span class="n">2</span> == <span class="n">0</span>)
+    <span class="p">|&gt;</span> map(x => x ** <span class="n">2</span>)
+    <span class="p">|&gt;</span> sum
+print(result)   <span class="c">// 220</span>
+
+<span class="c">// String pipeline</span>
+<span class="s">"  Hello World  "</span> <span class="p">|&gt;</span> trim <span class="p">|&gt;</span> lower <span class="p">|&gt;</span> words
+
+<span class="c">// Closures capture outer scope</span>
+<span class="k">fn</span> <span class="fn">makeAdder</span>(n) { x => x + n }
+<span class="k">let</span> add10 = makeAdder(<span class="n">10</span>)
+add10(<span class="n">5</span>)   <span class="c">// 15</span>
+<span class="ll">flux</span></code></pre></section>
+
+<section id="types"><h2>Types <span class="tag">Optional Annotations</span></h2><p>Optional and informational — not enforced at runtime, but used by Flux Studio for autocomplete and documentation.</p><pre><code><span class="k">let</span> a: <span class="t">int</span>    = <span class="n">42</span>         <span class="k">let</span> b: <span class="t">float</span>  = <span class="n">3.14</span>
+<span class="k">let</span> c: <span class="t">str</span>    = <span class="s">"hi"</span>       <span class="k">let</span> d: <span class="t">bool</span>   = <span class="k">true</span>
+<span class="k">let</span> ns: [<span class="t">int</span>] = [<span class="n">1</span>,<span class="n">2</span>,<span class="n">3</span>]   <span class="k">let</span> m: <span class="t">str</span>?  = <span class="k">null</span>
+
+<span class="c">// Type aliases</span>
+<span class="k">type</span> <span class="t">UserID</span>   = <span class="t">int</span> | <span class="t">str</span>
+<span class="k">type</span> <span class="t">Callback</span> = (<span class="t">str</span>) -> <span class="t">void</span>
+<span class="k">type</span> <span class="t">Config</span>   = { host: <span class="t">str</span>, port: <span class="t">int</span> }
+
+<span class="c">// as cast (comment in output)</span>
+<span class="k">let</span> n = someValue <span class="k">as</span> int
+<span class="ll">flux</span></code></pre></section>
+
+<section id="async"><h2>Async / Await</h2><pre><code><span class="k">async fn</span> <span class="fn">loadUser</span>(id) {
+    <span class="k">let</span> res = <span class="k">await</span> http.get(<span class="s">`https://api.example.com/users/${id}`</span>)
+    <span class="k">if</span> res.status != <span class="n">200</span> { <span class="k">throw</span> <span class="s">`HTTP ${res.status}`</span> }
+    res.json()
+}
+
+<span class="k">async fn</span> <span class="fn">main</span>() {
+    <span class="k">let</span> user  = <span class="k">await</span> loadUser(<span class="n">1</span>)
+    <span class="k">let</span> users = <span class="k">await</span> Promise.all([<span class="n">1</span>,<span class="n">2</span>,<span class="n">3</span>] <span class="p">|&gt;</span> map(loadUser))
+
+    <span class="k">await</span> sleep(<span class="n">1000</span>)
+
+    <span class="c">// retry with backoff</span>
+    <span class="k">let</span> data = <span class="k">await</span> retry(() => http.get(url), <span class="n">3</span>, <span class="n">500</span>)
+
+    <span class="c">// with timeout</span>
+    <span class="k">let</span> fast = <span class="k">await</span> timeout(http.get(url), <span class="n">5000</span>)
+}
+
+main()
+<span class="ll">flux</span></code></pre></section>
+
+<section id="errors"><h2>Error Handling</h2><pre><code><span class="k">fn</span> <span class="fn">parse</span>(s) {
+    <span class="k">let</span> n = int(s)
+    <span class="k">if</span> isNaN(n) { <span class="k">throw</span> <span class="s">`"${s}" is not a number`</span> }
+    n
+}
+
+<span class="k">try</span> {
+    <span class="k">let</span> n = parse(<span class="s">"bad"</span>)
+} <span class="k">catch</span> e {
+    print(<span class="s">"Error:"</span>, e)
+} <span class="k">finally</span> {
+    print(<span class="s">"always runs"</span>)
+}
+
+<span class="c">// Functional: tryCatch</span>
+<span class="k">let</span> safeParse = tryCatch(parse, (err, s) => <span class="k">null</span>)
+safeParse(<span class="s">"42"</span>)    <span class="c">// 42</span>
+safeParse(<span class="s">"abc"</span>)   <span class="c">// null</span>
+<span class="ll">flux</span></code></pre></section>
+
+<section id="destructuring"><h2>Destructuring</h2><pre><code><span class="c">// Array</span>
+<span class="k">let</span> [a, b, c] = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]
+<span class="k">let</span> [first, ...rest] = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>]
+
+<span class="c">// Object</span>
+<span class="k">let</span> { name, age } = user
+<span class="k">let</span> { x: px, y: py } = point       <span class="c">// rename</span>
+<span class="k">let</span> { host, port = <span class="n">8080</span> } = cfg   <span class="c">// default</span>
+<span class="k">let</span> { a, ...others } = obj          <span class="c">// rest</span>
+
+<span class="c">// In function params</span>
+<span class="k">fn</span> <span class="fn">show</span>({ name, age }) { print(<span class="s">`${name} is ${age}`</span>) }
+
+<span class="c">// In for loops</span>
+<span class="k">for</span> { name, score } <span class="k">in</span> players { print(<span class="s">`${name}: ${score}`</span>) }
+<span class="ll">flux</span></code></pre></section>
+
+<section id="regex"><h2>Regex</h2><pre><code><span class="k">let</span> emailRe = <span class="re">/^[\w.]+@[\w.]+\.\w+$/</span>
+<span class="k">let</span> digits  = <span class="re">/\d+/g</span>
+
+emailRe.test(<span class="s">"hi@example.com"</span>)            <span class="c">// true</span>
+matchRe(<span class="s">"price: $42"</span>, <span class="re">/\$\d+/</span>)?.[<span class="n">0</span>]      <span class="c">// "$42"</span>
+matchAll(<span class="s">"1 cat, 2 dogs"</span>, <span class="re">/\d+/g</span>) <span class="p">|&gt;</span> map(m => int(m[<span class="n">0</span>]))  <span class="c">// [1,2]</span>
+replace(<span class="s">"Hello!"</span>, <span class="re">/[aeiou]/gi</span>, <span class="s">"*"</span>)        <span class="c">// "H*ll*!"</span>
+<span class="ll">flux</span></code></pre></section>
+
+<section id="modules"><h2>Modules</h2><pre><code><span class="k">import</span> { add, multiply } <span class="k">from</span> <span class="s">"./math"</span>
+<span class="k">import</span> Database <span class="k">from</span> <span class="s">"./db"</span>
+<span class="k">import</span> { readFileSync <span class="k">as</span> readFile } <span class="k">from</span> <span class="s">"fs"</span>
+<span class="k">import</span> * <span class="k">as</span> utils <span class="k">from</span> <span class="s">"./utils"</span>
+
+<span class="k">export fn</span> <span class="fn">add</span>(a, b) { a + b }
+<span class="k">export let</span> VERSION = <span class="s">"1.0.0"</span>
+<span class="k">export</span> { add, multiply }
+<span class="ll">flux</span></code></pre></section>
+
+<section id="arrays"><h2>Arrays <span class="tag">stdlib</span></h2><table><tr><th>Function</th><th>Description</th><th>Example</th></tr><tr><td>map(arr, fn)</td><td>Transform elements</td><td><code>map([1,2,3], x=>x*2)</code> → <code>[2,4,6]</code></td></tr><tr><td>filter(arr, fn)</td><td>Keep matches</td><td><code>filter([1,2,3], x=>x>1)</code></td></tr><tr><td>reduce(arr, fn, init)</td><td>Fold to value</td><td><code>reduce([1,2,3], (a,b)=>a+b, 0)</code></td></tr><tr><td>each(arr, fn)</td><td>Iterate (returns arr)</td><td><code>each(list, print)</code></td></tr><tr><td>sum(arr)</td><td>Sum numbers</td><td><code>sum([1,2,3])</code> → <code>6</code></td></tr><tr><td>sort(arr, fn?)</td><td>Sort (non-mutating)</td><td><code>sort([3,1,2])</code></td></tr><tr><td>sortBy(arr, fn)</td><td>Sort by key</td><td><code>sortBy(users, u=>u.age)</code></td></tr><tr><td>find(arr, fn)</td><td>First match or null</td><td><code>find(arr, x=>x>1)</code></td></tr><tr><td>any / all / none</td><td>Boolean tests</td><td><code>any(arr, x=>x>5)</code></td></tr><tr><td>flat / flatten</td><td>Flatten nested</td><td><code>flat([[1,2],[3]])</code></td></tr><tr><td>zip(...arrs)</td><td>Zip arrays</td><td><code>zip([1,2],[3,4])</code> → <code>[[1,3],[2,4]]</code></td></tr><tr><td>uniq(arr)</td><td>Remove duplicates</td><td><code>uniq([1,1,2])</code> → <code>[1,2]</code></td></tr><tr><td>take / drop</td><td>First n / skip n</td><td><code>take([1,2,3,4], 2)</code></td></tr><tr><td>chunk(arr, n)</td><td>Split into groups</td><td><code>chunk([1..6], 2)</code></td></tr><tr><td>groupBy(arr, fn)</td><td>Group by key</td><td><code>groupBy(users, u=>u.city)</code></td></tr><tr><td>partition(arr, fn)</td><td>[pass, fail]</td><td><code>partition(arr, x=>x>2)</code></td></tr><tr><td>range(s, e, step?)</td><td>Number array</td><td><code>range(0,5)</code> → <code>[0,1,2,3,4]</code></td></tr><tr><td>shuffle / sample</td><td>Randomize</td><td><code>sample([1,2,3,4,5], 2)</code></td></tr><tr><td>first / last</td><td>First or last</td><td><code>last([1,2,3])</code> → <code>3</code></td></tr><tr><td>mean / median</td><td>Statistics</td><td><code>mean([1,2,3,4])</code> → <code>2.5</code></td></tr><tr><td>times(n, fn)</td><td>Call fn n times</td><td><code>times(3, i=>i*2)</code> → <code>[0,2,4]</code></td></tr><tr><td>tally(arr)</td><td>Count occurrences</td><td><code>tally(["a","b","a"])</code> → <code>{a:2,b:1}</code></td></tr><tr><td>pairwise(arr)</td><td>Adjacent pairs</td><td><code>pairwise([1,2,3])</code> → <code>[[1,2],[2,3]]</code></td></tr></table></section>
+
+<section id="strings"><h2>Strings <span class="tag">stdlib</span></h2><table><tr><th>Function</th><th>Description</th></tr><tr><td>len(s)</td><td>Length</td></tr><tr><td>upper(s) / lower(s)</td><td>Case conversion</td></tr><tr><td>capitalize(s)</td><td>"hello" → "Hello"</td></tr><tr><td>titleCase(s)</td><td>Every Word Capitalized</td></tr><tr><td>camelCase(s)</td><td>"hello-world" → "helloWorld"</td></tr><tr><td>snakeCase(s)</td><td>"helloWorld" → "hello_world"</td></tr><tr><td>kebabCase(s)</td><td>"helloWorld" → "hello-world"</td></tr><tr><td>trim(s)</td><td>Remove surrounding whitespace</td></tr><tr><td>split(s, sep)</td><td>Split to array</td></tr><tr><td>join(arr, sep?)</td><td>Array to string</td></tr><tr><td>replace(s, pat, sub)</td><td>Replace first match (regex OK)</td></tr><tr><td>replaceAll(s, a, b)</td><td>Replace all occurrences</td></tr><tr><td>startsWith / endsWith</td><td>Prefix/suffix check</td></tr><tr><td>padStart(s, n, c?)</td><td>Pad left: <code>padStart("5", 3, "0")</code> → "005"</td></tr><tr><td>lines(s)</td><td>Split on newlines</td></tr><tr><td>words(s)</td><td>Split on whitespace</td></tr><tr><td>chars(s)</td><td>Array of characters</td></tr><tr><td>isBlank(s)</td><td>Empty or only whitespace</td></tr><tr><td>matchRe / matchAll / testRe</td><td>Regex helpers</td></tr></table></section>
+
+<section id="mathref"><h2>Math <span class="tag">stdlib</span></h2><p>All math functions are under the <code>math</code> namespace.</p><pre><code>math.sqrt(<span class="n">16</span>)          <span class="c">// 4</span>
+math.pow(<span class="n">2</span>, <span class="n">10</span>)         <span class="c">// 1024</span>
+math.abs(-<span class="n">7</span>)            <span class="c">// 7</span>
+math.clamp(<span class="n">15</span>, <span class="n">0</span>, <span class="n">10</span>)  <span class="c">// 10</span>
+math.lerp(<span class="n">0</span>, <span class="n">100</span>, <span class="n">0.25</span>) <span class="c">// 25</span>
+math.randomInt(<span class="n">1</span>, <span class="n">7</span>)    <span class="c">// dice roll 1-6</span>
+math.isPrime(<span class="n">17</span>)        <span class="c">// true</span>
+math.fibonacci(<span class="n">10</span>)      <span class="c">// 55</span>
+math.gcd(<span class="n">48</span>, <span class="n">18</span>)        <span class="c">// 6</span>
+math.factorial(<span class="n">5</span>)       <span class="c">// 120</span>
+math.degToRad(<span class="n">180</span>)      <span class="c">// π</span>
+math.PI  math.E  math.TAU  math.PHI  math.EPSILON
+<span class="ll">flux</span></code></pre></section>
+
+<section id="objects"><h2>Objects <span class="tag">stdlib</span></h2><pre><code>keys(obj)                       <span class="c">// ["name", "age", ...]</span>
+values(obj)                     <span class="c">// values array</span>
+entries(obj)                    <span class="c">// [["name","Alice"], ...]</span>
+pick(obj, [<span class="s">"name"</span>, <span class="s">"age"</span>])   <span class="c">// subset</span>
+omit(obj, [<span class="s">"password"</span>])       <span class="c">// exclude keys</span>
+assign(obj, { extra: <span class="k">true</span> })   <span class="c">// shallow merge</span>
+merge(obj1, obj2)               <span class="c">// deep merge</span>
+mapValues(obj, v => v * <span class="n">2</span>)     <span class="c">// transform all values</span>
+invert(obj)                     <span class="c">// swap keys and values</span>
+clone(obj)                      <span class="c">// deep clone (JSON-safe)</span>
+deepEqual(a, b)                 <span class="c">// structural equality</span>
+defaults(obj, fallbacks)        <span class="c">// fill missing keys from fallback</span>
+<span class="ll">flux</span></code></pre></section>
+
+<section id="functional"><h2>Functional <span class="tag">stdlib</span></h2><pre><code><span class="c">// pipe and compose</span>
+<span class="k">let</span> process = pipe(trim, lower, words)
+process(<span class="s">"  Hello World  "</span>)  <span class="c">// ["hello", "world"]</span>
+
+<span class="c">// curry — auto partial application</span>
+<span class="k">let</span> add = curry((a, b, c) => a + b + c)
+add(<span class="n">1</span>)(<span class="n">2</span>)(<span class="n">3</span>)   <span class="c">// 6</span>
+
+<span class="c">// partial — fix some args</span>
+<span class="k">let</span> double = partial((a, b) => a * b, <span class="n">2</span>)
+double(<span class="n">7</span>)   <span class="c">// 14</span>
+
+<span class="c">// memoize — cache results</span>
+<span class="k">let</span> fib = memoize(<span class="k">fn</span> fib(n) {
+    <span class="k">if</span> n <= <span class="n">1</span> { <span class="k">return</span> n }
+    fib(n-<span class="n">1</span>) + fib(n-<span class="n">2</span>)
+})
+
+<span class="c">// once, tap, negate, throttle, debounce</span>
+<span class="k">let</span> init   = once(() => print(<span class="s">"ready!"</span>))
+<span class="k">let</span> logIt  = tap(x => print(<span class="s">"[debug]"</span>, x))
+<span class="k">let</span> isOdd  = negate(x => x % <span class="n">2</span> == <span class="n">0</span>)
+<span class="k">let</span> onResize = debounce(handleResize, <span class="n">200</span>)
+<span class="ll">flux</span></code></pre></section>
+
+<section id="io"><h2>I/O &amp; Files <span class="tag">stdlib</span></h2><pre><code><span class="c">// Console</span>
+print(<span class="s">"Hello"</span>, <span class="n">42</span>, [<span class="n">1</span>,<span class="n">2</span>,<span class="n">3</span>])
+eprint(<span class="s">"to stderr"</span>)
+dbg(myObj)                <span class="c">// pretty-print with [dbg] prefix</span>
+
+<span class="c">// User input</span>
+<span class="k">let</span> name = <span class="k">await</span> IO.prompt(<span class="s">"Your name: "</span>)
+<span class="k">let</span> line = <span class="k">await</span> IO.readLine()
+
+<span class="c">// Files</span>
+IO.readFile(<span class="s">"data.json"</span>)
+IO.writeFile(<span class="s">"out.txt"</span>, <span class="s">"content"</span>)
+IO.appendFile(<span class="s">"log.txt"</span>, <span class="s">"new line\n"</span>)
+IO.exists(<span class="s">"./config.json"</span>)
+IO.readDir(<span class="s">"./src"</span>)
+IO.mkdir(<span class="s">"./output/reports"</span>)   <span class="c">// recursive</span>
+
+<span class="c">// Process</span>
+IO.env(<span class="s">"API_KEY"</span>, <span class="s">"default"</span>)
+IO.args()     IO.exit(<span class="n">0</span>)     IO.cwd()
+<span class="ll">flux</span></code></pre></section>
+
+<section id="http"><h2>HTTP <span class="tag">stdlib</span></h2><pre><code><span class="c">// GET</span>
+<span class="k">let</span> res = <span class="k">await</span> http.get(<span class="s">"https://api.example.com/data"</span>)
+<span class="k">let</span> data = res.json()
+
+<span class="c">// POST</span>
+<span class="k">let</span> res = <span class="k">await</span> http.post(<span class="s">"https://api.example.com/users"</span>, {
+    name: <span class="s">"Alice"</span>, email: <span class="s">"alice@example.com"</span>
+})
+
+<span class="c">// Retry + timeout</span>
+<span class="k">let</span> data = <span class="k">await</span> retry(<span class="k">async</span> () => {
+    <span class="k">let</span> res = <span class="k">await</span> timeout(http.get(url), <span class="n">5000</span>)
+    <span class="k">if</span> res.status != <span class="n">200</span> { <span class="k">throw</span> <span class="s">"failed"</span> }
+    res.json()
+}, <span class="n">3</span>, <span class="n">1000</span>)
+<span class="ll">flux</span></code></pre></section>
+
+<section id="tnode"><h2>Target: Node.js</h2><pre><code>flux script.flux                         <span class="c"># run directly</span>
+flux build script.flux -t node -o out.js  <span class="c"># compile to .js</span></code></pre><p>Full stdlib available. Generated scripts use CommonJS and can use any npm package via <code>import</code>.</p></section>
+
+<section id="tweb"><h2>Target: Web / Browser</h2><pre><code>flux build app.flux -t web -o app.html --title "My App"</code></pre><p>Single self-contained <code>.html</code> file — entire runtime is inlined. <code>print()</code> outputs to <code>#flux-output</code>. All DOM and Web APIs available.</p><pre><code><span class="k">mut</span> count = <span class="n">0</span>
+<span class="k">let</span> btn = document.querySelector(<span class="s">"#btn"</span>)
+btn.addEventListener(<span class="s">"click"</span>, () => {
+    count += <span class="n">1</span>
+    print(<span class="s">`Clicked ${count} times`</span>)
+})
+<span class="ll">flux</span></code></pre></section>
+
+<section id="tmc"><h2>Target: Minecraft Plugin</h2><pre><code>flux build plugin.flux -t minecraft --name CoolPlugin -o ./CoolPlugin
+cd CoolPlugin &amp;&amp; mvn package
+<span class="c"># Copy *.jar + CoolPlugin.js into server/plugins/</span></code></pre><p>Requires <a href="https://papermc.io" target="_blank">Paper</a> + GraalVM JDK 17 + Maven. Code runs in the JVM via GraalVM polyglot.</p><pre><code>MC.broadcast(<span class="s">"&6⚡ Plugin loaded!"</span>)
+<span class="k">for</span> p <span class="k">in</span> MC.players() {
+    <span class="k">match</span> p.health {
+        x <span class="k">when</span> x > <span class="n">15</span> => MC.broadcast(<span class="s">`${p.name} is healthy`</span>)
+        x <span class="k">when</span> x > <span class="n">5</span>  => MC.title(p, <span class="s">"&eWarning"</span>, <span class="s">"Low health"</span>)
+        _             => MC.broadcast(<span class="s">`${p.name} needs healing!`</span>)
+    }
+}
+<span class="ll">flux</span></code></pre><table><tr><th>MC API</th><th>Description</th></tr><tr><td>MC.broadcast(msg)</td><td>Send message to all players</td></tr><tr><td>MC.player(name)</td><td>Get player by name</td></tr><tr><td>MC.players()</td><td>Array of online players</td></tr><tr><td>MC.schedule(plugin, ticks, fn)</td><td>Delayed task</td></tr><tr><td>MC.world(name?)</td><td>Get world by name</td></tr><tr><td>MC.title(player, title, sub)</td><td>Show title screen</td></tr><tr><td>MC.teleport(player, location)</td><td>Teleport player</td></tr><tr><td>MC.log(msg)</td><td>Server console log</td></tr></table></section>
+
+</main>
+<script>
+const ss=document.querySelectorAll('section[id]'),ll=document.querySelectorAll('nav a');
+ss.forEach(s=>new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){ll.forEach(l=>l.classList.remove('active'));const a=document.querySelector('nav a[href="#'+e.target.id+'"]');if(a)a.classList.add('active');}});},{rootMargin:'-20% 0px -70% 0px'}).observe(s));
+</script>
+</body></html>
